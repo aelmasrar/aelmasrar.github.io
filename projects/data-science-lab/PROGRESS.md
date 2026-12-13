@@ -4,7 +4,7 @@ Mise à jour : 13 décembre 2026. Périmètre révisé : trois domaines, un cour
 
 ## Préservation du travail
 
-- Le projet est dans `/Users/elmasraramine/data-science-lab`.
+- Le projet est dans `~/data-science-lab`.
 - Les dossiers `../data-academy` et ses copies n'ont pas été modifiés.
 - Le squelette Next.js déjà créé a été finalisé, sans réinitialisation de ses sources.
 
