@@ -1,0 +1,16 @@
+{
+  "scanner": "Gitleaks 8.30.1 et contrôle complémentaire des artefacts",
+  "currentSecretFindings": 0,
+  "historySecretFindings": 0,
+  "currentPrivatePathFindings": 0,
+  "legacyFinding": {
+    "category": "local-workspace-path",
+    "file": "PROGRESS.md",
+    "currentVersionCorrected": true,
+    "historicalVersionsRemain": true
+  },
+  "pdfMetadataInspected": 3,
+  "executedNotebooksInspected": 3,
+  "deploymentLogsInspected": 1,
+  "nativeGitHubPushProtection": "not-verifiable-with-available-connector"
+}

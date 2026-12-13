@@ -18,6 +18,16 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Outils de lecture des PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Audit de confidentialité et de secrets
+        run: |
+          python3 scripts/install_gitleaks.py
+          python3 scripts/privacy_audit.py
+          python3 scripts/secret_scan.py
+          python3 scripts/secret_scan.py --history "${{ github.workspace }}"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

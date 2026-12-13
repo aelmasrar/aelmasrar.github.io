@@ -2,11 +2,9 @@
 
 Mise à jour : 13 décembre 2026. Périmètre révisé : trois domaines, un cours avancé et un notebook exécuté par domaine, cinq exercices corrigés par domaine. L'ancien programme de 28 modules est conservé dans `content/roadmap.json` ; il n'est pas publié comme un ensemble de cours disponibles.
 
-## Préservation du travail
+## Préservation du projet
 
-- Le projet est dans `~/data-science-lab`.
-- Les dossiers `../data-academy` et ses copies n'ont pas été modifiés.
-- Le squelette Next.js déjà créé a été finalisé, sans réinitialisation de ses sources.
+L’architecture, l’identité visuelle et les trois modules initiaux sont conservés. Les sources du laboratoire sont regroupées dans `projects/data-science-lab/` dans le dépôt public.
 
 ## Ressources scientifiques terminées
 
@@ -59,7 +57,7 @@ Node 26 émet un avertissement de dépréciation de `module.register()` dans l'o
 
 ## Publication
 
-Les autorisations du connecteur permettent l'écriture dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà actif. La CLI GitHub locale n'est pas authentifiée et l'accès navigateur est indisponible. Le déploiement préparé conserve la page personnelle et place le laboratoire sous `/data-science-lab/`, avec ses sources sous `projects/data-science-lab/`.
+GitHub Pages publie le laboratoire sous `/data-science-lab/`, à partir des sources `projects/data-science-lab/`. Le déploiement préserve les fichiers de la page personnelle.
 
 Publication réussie : https://aelmasrar.github.io/data-science-lab/
 

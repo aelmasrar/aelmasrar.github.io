@@ -47,11 +47,7 @@ npx playwright install chromium
 npm run test:navigation
 ```
 
-Sur macOS, une installation Chrome existante peut être utilisée :
-
-```sh
-PLAYWRIGHT_CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:navigation
-```
+Une installation Chrome existante peut être sélectionnée avec la variable locale `PLAYWRIGHT_CHROME_PATH`. Ne pas versionner sa valeur.
 
 Pour revérifier la publication :
 
@@ -127,9 +123,9 @@ Le lien Colab apparaît si `NEXT_PUBLIC_GITHUB_REPOSITORY` est défini avec un v
 
 ### Intégration dans le dépôt personnel existant
 
-Le connecteur disponible peut écrire dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà configuré. Le projet est conservé sous `projects/data-science-lab/` et publié à `/data-science-lab/`. Le workflow conservé dans `deploy/personal-pages.yml` est installé comme workflow de déploiement à la racine du dépôt. Il conserve les fichiers personnels suivis par Git, construit le laboratoire et les assemble sous `_site/` ; il ne modifie pas la page personnelle. Le chemin des notebooks Colab est adapté à ce placement.
+Le dépôt public `aelmasrar/aelmasrar.github.io` héberge le laboratoire et la page personnelle. Le projet est conservé sous `projects/data-science-lab/` et publié à `/data-science-lab/`. Le workflow conservé dans `deploy/personal-pages.yml` est installé comme workflow de déploiement à la racine du dépôt. Il conserve les fichiers personnels suivis par Git, construit le laboratoire et les assemble sous `_site/` ; il ne modifie pas la page personnelle. Le chemin des notebooks Colab est adapté à ce placement.
 
-Pour contribuer depuis le dépôt public, cloner `aelmasrar/aelmasrar.github.io` puis travailler dans `projects/data-science-lab/`. Le dossier local initial reste une copie autonome du projet.
+Pour contribuer depuis le dépôt public, cloner `aelmasrar/aelmasrar.github.io` puis travailler dans `projects/data-science-lab/`.
 
 Le workflow `science.yml` permet de reproduire les artefacts lourds à la demande dans un dépôt autonome et de les télécharger. La publication rapide utilise les ressources déjà compilées et vérifie leur intégrité.
 

@@ -27,6 +27,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Outils de lecture des PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Audit de confidentialité et de secrets
+        run: |
+          python3 scripts/install_gitleaks.py
+          python3 scripts/privacy_audit.py
+          python3 scripts/secret_scan.py
+          python3 scripts/secret_scan.py --history "${{ github.workspace }}"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -40,6 +50,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check desktop and mobile navigation
         run: npm run test:navigation
+      - name: Audit des artefacts publics
+        run: python3 scripts/privacy_audit.py --artifacts
       - name: Preserve personal site and stage lab
         run: python3 scripts/stage_personal_site.py
       - name: Setup Pages

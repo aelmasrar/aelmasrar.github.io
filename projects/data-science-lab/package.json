@@ -15,7 +15,10 @@
     "verify": "npm run typecheck && npm run lint && npm test && npm run check:content && npm run build && npm run check:export",
     "test:navigation": "playwright test",
     "notebooks:prepare": ".venv/bin/python scripts/create_notebooks.py",
-    "notebooks:execute": ".venv/bin/python scripts/execute_notebooks.py"
+    "notebooks:execute": ".venv/bin/python scripts/execute_notebooks.py",
+    "audit:privacy": "python3 scripts/privacy_audit.py --artifacts",
+    "audit:secrets": "python3 scripts/secret_scan.py",
+    "test:python": ".venv/bin/python -m pytest tests/python -q"
   },
   "dependencies": {
     "@shikijs/rehype": "4.6.0",
