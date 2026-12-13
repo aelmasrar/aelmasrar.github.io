@@ -14,7 +14,7 @@ test("accueil, catalogue, recherche, cours et ressources",async({page,request},t
  await expect(page.getByRole("heading",{name:/Exercice 5/})).toBeVisible();
  await page.getByRole("link",{name:"Corrections 05"}).click();
  await expect(page.getByRole("heading",{name:/Correction 5/})).toBeVisible();
- const pdf=await request.get("http://127.0.0.1:4173/data-science-lab/pdfs/linear-models.pdf");expect(pdf.ok()).toBeTruthy();expect((await pdf.body()).subarray(0,5).toString()).toBe("%PDF-");
+ const pdf=await request.get(new URL("pdfs/linear-models.pdf",process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:4173/data-science-lab/").toString());expect(pdf.ok()).toBeTruthy();expect((await pdf.body()).subarray(0,5).toString()).toBe("%PDF-");
  expect(errors).toEqual([]);
 });
 test("filtre depuis accueil, thème et notebook exécuté",async({page},testInfo)=>{

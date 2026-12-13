@@ -2,6 +2,10 @@
 
 Portfolio scientifique et plateforme pédagogique statique en français, avec Next.js, TypeScript strict, React, Tailwind CSS, MDX, KaTeX et Shiki.
 
+Site public : **https://aelmasrar.github.io/data-science-lab/**
+
+Sources : [projects/data-science-lab dans le dépôt GitHub](https://github.com/aelmasrar/aelmasrar.github.io/tree/main/projects/data-science-lab).
+
 La première version propose trois unités autonomes :
 
 | Domaine | Cours | Ressources |
@@ -48,6 +52,15 @@ Sur macOS, une installation Chrome existante peut être utilisée :
 ```sh
 PLAYWRIGHT_CHROME_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:navigation
 ```
+
+Pour revérifier la publication :
+
+```sh
+python3 scripts/check_public.py https://aelmasrar.github.io/data-science-lab/
+PLAYWRIGHT_BASE_URL=https://aelmasrar.github.io/data-science-lab/ npm run test:navigation
+```
+
+Le contrôle HTTP lit les ressources du HTML déployé, car les noms des chunks peuvent varier entre les builds macOS et Linux.
 
 Les contrôles couvrent les métadonnées, la recherche, les filtres, les chemins, la copie de code, les trois domaines, les 15 énoncés/corrections, les expressions KaTeX, les PDF, les sorties Jupyter, toutes les cibles et ancres de l’export, puis la navigation desktop/mobile. Les rapports synthétiques sont dans `reports/`. Le rapport Playwright détaillé est local et ignoré par Git.
 
@@ -114,7 +127,9 @@ Le lien Colab apparaît si `NEXT_PUBLIC_GITHUB_REPOSITORY` est défini avec un v
 
 ### Intégration dans le dépôt personnel existant
 
-Le connecteur disponible peut écrire dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà configuré. Le projet peut y être conservé sous `projects/data-science-lab/` et publié à `/data-science-lab/`. Le workflow préparé dans `deploy/personal-pages.yml` remplace alors le workflow de déploiement à la racine du dépôt. Il conserve les fichiers personnels suivis par Git, construit le laboratoire et les assemble sous `_site/` ; il ne modifie pas la page personnelle. Le chemin des notebooks Colab est adapté à ce placement.
+Le connecteur disponible peut écrire dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà configuré. Le projet est conservé sous `projects/data-science-lab/` et publié à `/data-science-lab/`. Le workflow conservé dans `deploy/personal-pages.yml` est installé comme workflow de déploiement à la racine du dépôt. Il conserve les fichiers personnels suivis par Git, construit le laboratoire et les assemble sous `_site/` ; il ne modifie pas la page personnelle. Le chemin des notebooks Colab est adapté à ce placement.
+
+Pour contribuer depuis le dépôt public, cloner `aelmasrar/aelmasrar.github.io` puis travailler dans `projects/data-science-lab/`. Le dossier local initial reste une copie autonome du projet.
 
 Le workflow `science.yml` permet de reproduire les artefacts lourds à la demande dans un dépôt autonome et de les télécharger. La publication rapide utilise les ressources déjà compilées et vérifie leur intégrité.
 

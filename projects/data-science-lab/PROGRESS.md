@@ -61,13 +61,19 @@ Node 26 émet un avertissement de dépréciation de `module.register()` dans l'o
 
 Les autorisations du connecteur permettent l'écriture dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà actif. La CLI GitHub locale n'est pas authentifiée et l'accès navigateur est indisponible. Le déploiement préparé conserve la page personnelle et place le laboratoire sous `/data-science-lab/`, avec ses sources sous `projects/data-science-lab/`.
 
-État au moment de ce relevé : export prêt et vérifié ; transfert et publication en cours. L'URL publique sera consignée après vérification HTTP, pas avant.
+Publication réussie : https://aelmasrar.github.io/data-science-lab/
+
+Sources publiques : https://github.com/aelmasrar/aelmasrar.github.io/tree/main/projects/data-science-lab
+
+Exécution GitHub Actions : https://github.com/aelmasrar/aelmasrar.github.io/actions/runs/49172999397 — succès. Commit de publication : `273f4fd5d84eba51673314233041b40f6c161785`. Le pipeline a réinstallé les dépendances, exécuté les vérifications, compilé l’export, réussi les six tests Chromium et publié l’artefact.
+
+Vérification après publication : 118 URL HTTP, dont les fichiers JavaScript/CSS/polices réellement référencés par le HTML déployé ; aucune erreur. Les trois PDF téléchargés ont la même empreinte SHA-256 que les fichiers locaux. Les six tests navigateur passent également directement sur l’URL publique (ordinateur et mobile). Les fichiers personnels `index.html` et `styles.css` publiés correspondent exactement à leurs blobs Git d’origine. Voir `reports/public.json` et `reports/deployment.json`.
 
 Le workflow autonome se trouve dans `.github/workflows/pages.yml`. La variante d'intégration au site personnel est `deploy/personal-pages.yml`. La reproduction des notebooks/PDF à la demande est décrite dans le README et dans `science.yml`.
 
 ## Suite du projet
 
-- Confirmer le déploiement public et consigner son URL et son exécution GitHub Actions.
+- Première version fonctionnelle publiée et vérifiée : aucun blocage technique connu.
 - Organiser une relecture scientifique indépendante : aucune validation humaine n'est revendiquée.
 - Choisir les licences du code et des contenus avec le propriétaire.
 - Enrichir progressivement le catalogue et les expériences ; aucun des 25 modules supplémentaires n'est déclaré terminé.

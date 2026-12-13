@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-13T22:25:52.130471+00:00",
+  "verifiedAt": "2026-12-13T22:35:57.406914+00:00",
   "unitAndInterfaceTests": 15,
   "browserTests": 6,
   "contentMathExpressions": 711,
@@ -12,5 +12,10 @@
     11,
     11
   ],
-  "independentScientificReview": false
+  "independentScientificReview": false,
+  "auditVulnerabilities": 0,
+  "internalLinksAndResources": 677,
+  "publicBrowserTests": 6,
+  "publicUrlsChecked": 118,
+  "publicUrl": "https://aelmasrar.github.io/data-science-lab/"
 }

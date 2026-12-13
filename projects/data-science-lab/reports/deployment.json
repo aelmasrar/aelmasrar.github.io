@@ -1,0 +1,12 @@
+{
+  "url": "https://aelmasrar.github.io/data-science-lab/",
+  "repository": "aelmasrar/aelmasrar.github.io",
+  "sourceDirectory": "projects/data-science-lab",
+  "deployedCommit": "273f4fd5d84eba51673314233041b40f6c161785",
+  "workflowRunId": 49172999397,
+  "workflowUrl": "https://github.com/aelmasrar/aelmasrar.github.io/actions/runs/49172999397",
+  "status": "success",
+  "publicBrowserTests": 6,
+  "verifiedAt": "2026-12-13T22:35:57.406914+00:00",
+  "personalSitePreserved": true
+}
