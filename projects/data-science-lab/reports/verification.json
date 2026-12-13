@@ -1,12 +1,12 @@
 {
   "verifiedAt": "2026-12-13T22:35:57.406914+00:00",
   "unitAndInterfaceTests": 15,
-  "browserTests": 6,
-  "contentMathExpressions": 711,
-  "modules": 3,
-  "exercises": 15,
-  "pdfs": 3,
-  "notebooks": 3,
+  "browserTests": 14,
+  "contentMathExpressions": 980,
+  "modules": 4,
+  "exercises": 20,
+  "pdfs": 4,
+  "notebooks": 4,
   "pdfPages": [
     11,
     11,
@@ -14,8 +14,9 @@
   ],
   "independentScientificReview": false,
   "auditVulnerabilities": 0,
-  "internalLinksAndResources": 677,
+  "internalLinksAndResources": 876,
   "publicBrowserTests": 6,
   "publicUrlsChecked": 118,
-  "publicUrl": "https://aelmasrar.github.io/data-science-lab/"
+  "publicUrl": "https://aelmasrar.github.io/data-science-lab/",
+  "pythonTests": 2
 }

@@ -25,5 +25,14 @@
     "passes": 2,
     "sha256": "14e1fcd3179195d97eaaff508f63dbbfc391bd24e448bc44014c774db9a4d15d",
     "warnings": []
+  },
+  {
+    "slug": "optimization",
+    "sourceSha256": "1d0db9f8a40a0c594632194441b9ed77c6e6bf4060761996ee17f873360cac22",
+    "pages": 10,
+    "engine": "LuaLaTeX",
+    "passes": 2,
+    "sha256": "b3a1c78f214c836f4b0f8ac12d6f0fbccb68efc40ec3649fbc71cc520fa3d7a6",
+    "warnings": []
   }
 ]

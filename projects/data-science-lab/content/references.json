@@ -148,5 +148,11 @@
     "title": "A Simple Framework for Contrastive Learning of Visual Representations",
     "year": "2020",
     "url": "https://arxiv.org/abs/2002.05709"
+  },
+  "nesterov": {
+    "authors": "Y. Nesterov",
+    "title": "Introductory Lectures on Convex Optimization: A Basic Course",
+    "year": "2004",
+    "url": "https://link.springer.com/book/10.1007/978-1-4419-8853-9"
   }
 }

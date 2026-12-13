@@ -42,6 +42,14 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: projects/data-science-lab/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - name: Tests des implémentations mathématiques
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install numpy==2.5.4 scipy==1.18.1 pytest==9.2.0
+          .venv/bin/python -m pytest tests/python -q
       - name: Install dependencies
         run: npm ci
       - name: Verify and build Data Science Lab

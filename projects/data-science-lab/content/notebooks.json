@@ -96,5 +96,38 @@
       "Précision sur le test synthétique : 100.00 % (108 observations), une graine ; aucune extrapolation métier."
     ],
     "durationSeconds": 1.27
+  },
+  {
+    "moduleSlug": "optimization",
+    "problem": "Comment le conditionnement modifie-t-il la convergence de GD, Nesterov et Newton, et comment certifier numériquement un optimum contraint ?",
+    "objectives": [
+      "Confronter une identité analytique à un calcul indépendant.",
+      "Quantifier les écarts et conserver les paramètres de l’expérience."
+    ],
+    "skills": [
+      "NumPy et calcul vectorisé",
+      "Diagnostic numérique",
+      "Analyse scientifique des résultats"
+    ],
+    "prerequisites": [
+      "Gradient",
+      "Hessienne",
+      "normes"
+    ],
+    "ipynbPath": "/notebooks/optimization.ipynb",
+    "htmlPath": "/notebooks/optimization.html",
+    "figures": [
+      {
+        "path": "/results/optimization.png",
+        "caption": "Optimalité, dualité et convergence des méthodes de premier ordre."
+      }
+    ],
+    "executedAt": "2026-12-13T22:59:37.404558+00:00",
+    "summary": [
+      "À kappa=1000 : GD 14450 évaluations médianes du critère, Nesterov 553, sur trois graines.",
+      "Pire erreur de solution sur les neuf quadratiques : 1e-07.",
+      "Résidu KKT maximal du problème contraint : 2.22e-16 ; écart d’objectif SciPy 5.88e-15."
+    ],
+    "durationSeconds": 2.39
   }
 ]

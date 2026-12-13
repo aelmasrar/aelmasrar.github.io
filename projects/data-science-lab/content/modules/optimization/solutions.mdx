@@ -1,0 +1,35 @@
+## Correction 1 — Dualité forte sans atteinte duale
+
+L'ensemble réalisable est le singleton $\{0\}$ ; le minimum est donc zéro. La stationnarité KKT serait $1+2\lambda x=0$. En $x=0$, elle devient $1=0$ : aucun multiplicateur fini ne convient.
+
+Pour $\lambda=0$, l'infimum de $x$ sur la droite est $-\infty$. Pour $\lambda>0$, compléter le carré donne $x+\lambda x^2=\lambda(x+1/(2\lambda))^2-1/(4\lambda)$, donc $q(\lambda)=-1/(4\lambda)$. Son supremum vaut zéro lorsque $\lambda\to\infty$, et n'est atteint pour aucun $\lambda$ fini. Il n'y a pas de saut de dualité, mais pas de solution duale. Slater échoue car $x^2<0$ est impossible. Cet exemple distingue trois notions : existence primale, égalité des valeurs optimales et existence de multiplicateurs.
+
+## Correction 2 — Équioscillation des directions extrêmes
+
+Le minimisateur est $x_\star=H^{-1}c$. Pour $e_k=x_k-x_\star$, $e_{k+1}=(I-\eta H)e_k$. La diagonalisation orthogonale donne une convergence depuis tout $e_0$ si et seulement si $|1-\eta\lambda_j|<1$ pour chaque valeur propre, donc $0<\eta<2/L$. À la frontière $2/L$, une composante dans l'espace propre de $L$ oscille sans décroître.
+
+La norme de l'opérateur vaut $\rho(\eta)=\max(|1-\eta\mu|,|1-\eta L|)$, car la valeur absolue d'une fonction affine atteint son maximum aux extrêmes de l'intervalle spectral. Le minimum est obtenu lorsque les deux valeurs opposées s'équilibrent : $1-\eta\mu=-(1-\eta L)$, soit $\eta_\star=2/(L+\mu)$. Le facteur est $(L-\mu)/(L+\mu)=(\kappa-1)/(\kappa+1)$.
+
+Un vecteur initial dans l'un des deux espaces propres extrêmes atteint exactement cette contraction à chaque étape. Le pas $1/L$ donne le facteur $1-\mu/L=(\kappa-1)/\kappa$, plus proche de un. Ce gain suppose les deux valeurs extrêmes connues et ne transfère pas automatiquement ce pas à une fonction non quadratique de Hessienne variable.
+
+## Correction 3 — Une équation scalaire monotone
+
+Avec les contraintes écrites $-x_j\le0$, la stationnarité est $h_jx_j-c_j+\nu-\lambda_j=0$, $\lambda_j\ge0$, $\lambda_jx_j=0$. Si $x_j>0$, $\lambda_j=0$ et $x_j=(c_j-\nu)/h_j$. Si $x_j=0$, $\lambda_j=\nu-c_j\ge0$. Les deux cas se regroupent dans la formule annoncée.
+
+Poser $F(\nu)=\sum_j(c_j-\nu)_+/h_j$. Elle est continue, nulle pour $\nu\ge\max c_j$, et tend vers l'infini lorsque $\nu\to-\infty$. Sur la région $F>0$, elle décroît strictement puisqu'au moins une pente $-1/h_j$ intervient. Le théorème des valeurs intermédiaires et cette stricte décroissance donnent un unique seuil $F(\nu)=1$. Une borne inférieure est $\min_j(c_j-h_j)$, car toutes les contributions y sont au moins un ; la borne supérieure est $\max c_j$. La dichotomie réduit la largeur de l'intervalle par $2^{-k}$ après $k$ étapes. Comme chaque coordonnée est $1/h_j$-Lipschitz en le seuil, cela fournit aussi une borne sur l'erreur de $x$.
+
+Si l'ensemble $S=\{j:c_j>\nu\}$ est fixé, $\nu=(\sum_{j\in S}c_j/h_j-1)/(\sum_{j\in S}1/h_j)$. Ainsi $d\nu=(\sum_{j\in S}dc_j/h_j)/(\sum_{j\in S}1/h_j)$ et $dx_j=(dc_j-d\nu)/h_j$ sur $S$, zéro ailleurs. Aux changements d'ensemble actif, la solution reste continue mais cette dérivée par morceaux peut changer.
+
+## Correction 4 — Convexité sans stabilité globale de Newton
+
+Les dérivées sont $f'(x)=\tanh x$ et $f''(x)=1/\cosh^2x>0$. La carte de Newton est donc $N(x)=x-\sinh x\cosh x=x-\sinh(2x)/2$. Elle est impaire. Pour $x\ge2$, $\sinh(2x)/2>2x$, donc $N(x)<-x$ et $|N(x)|>|x|$. L'inégalité se renforce avec $|x|$ : une initialisation d'amplitude au moins deux change de signe à chaque itération avec amplitude croissante. Si cette amplitude était bornée, sa limite devrait satisfaire $\sinh(2a)/2=2a$ avec $a\ge2$, ce qui est impossible ; elle diverge.
+
+En tout point fini non nul, la direction de Newton $p=-f'/f''$ vérifie $f'p=-(f')^2/f''<0$. La différentiabilité donne $f(x+\alpha p)=f(x)+\alpha f'p+o(\alpha)$. Pour $c_1<1$, le terme $o(\alpha)$ est dominé par $(1-c_1)\alpha|f'p|$ pour un pas suffisamment petit, ce qui satisfait Armijo. Une suite de pas géométrique finit donc par accepter un pas. Enfin $f''(x)\to0$ à l'infini : aucune constante globale $\mu>0$ ne minore la Hessienne. La stricte convexité ne donne pas une forte convexité globale.
+
+## Correction 5 — Racines et domaine de validité
+
+Pour $a=\mu$, poser $t=\sqrt{\mu/L}\in(0,1)$. Le coefficient $(1+\beta)(1-t^2)$ vaut $2(1-t)$ et $\beta(1-t^2)=(1-t)^2$. Le polynôme est donc $(r-(1-t))^2$. La récurrence générale a pour solution $e_k=(A+Bk)(1-t)^k$, où $A,B$ sont déterminés par les deux valeurs initiales. Le facteur $k$ n'est absent que pour certaines initialisations.
+
+Pour $q=1-a/L\in(0,1-t^2)$, le discriminant vaut $(1+\beta)^2q^2-4\beta q=4q[q-(1-t^2)]/(1+t)^2<0$. Les deux racines sont conjuguées, et leur module vaut $\sqrt{\beta q}\le\sqrt{\beta(1-t^2)}=1-t$. Le cas $a=L$ donne deux racines nulles.
+
+Une sous-estimation de $L$ retire la garantie $0\le1-a/L\le1$ ; certains modes peuvent devenir instables. Même GD diverge si le pas dépasse $2/\lambda_{\max}$. Pour une fonction non quadratique, les Hessiennes changent le long de la trajectoire et ne se diagonalisent pas nécessairement dans une base commune. Le calcul spectral précédent explique l'expérience construite, mais une garantie générale demande une analyse supplémentaire, par exemple par fonctions de Lyapunov ou suites estimantes.

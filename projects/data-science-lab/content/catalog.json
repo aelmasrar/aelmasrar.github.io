@@ -63,5 +63,27 @@
     "edition": "Édition 1.0",
     "notebookStatus": "executed",
     "notebookProblem": "Comment vérifier un gradient analytique puis entraîner un réseau non linéaire sans confondre précision des dérivées et capacité de généralisation ?"
+  },
+  {
+    "slug": "optimization",
+    "title": "Optimisation convexe et conditions KKT",
+    "englishTitle": "Convex Optimization and KKT Conditions",
+    "domain": "foundations",
+    "level": "M2",
+    "summary": "Optimalité, dualité et convergence des méthodes de premier ordre.",
+    "prerequisites": [
+      "Gradient",
+      "Hessienne",
+      "normes"
+    ],
+    "figure": "optimization",
+    "referenceIds": [
+      "convex",
+      "nesterov"
+    ],
+    "order": 4,
+    "edition": "Édition 2.0",
+    "notebookStatus": "executed",
+    "notebookProblem": "Comment le conditionnement modifie-t-il la convergence de GD, Nesterov et Newton, et comment certifier numériquement un optimum contraint ?"
   }
 ]

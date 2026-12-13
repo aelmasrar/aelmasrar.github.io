@@ -6,13 +6,14 @@ Site public : **https://aelmasrar.github.io/data-science-lab/**
 
 Sources : [projects/data-science-lab dans le dépôt GitHub](https://github.com/aelmasrar/aelmasrar.github.io/tree/main/projects/data-science-lab).
 
-La première version propose trois unités autonomes :
+Le catalogue conserve les trois unités initiales et s’enrichit progressivement :
 
 | Domaine | Cours | Ressources |
 |---|---|---|
 | Mathématiques | Algèbre linéaire et décompositions matricielles | SVD, approximation de rang faible, pseudo-inverse, stabilité ; 5 exercices corrigés ; notebook de problème inverse |
 | Machine Learning | Modèles linéaires et régression régularisée | Ridge, biais–variance, degrés de liberté, PRESS ; 5 exercices corrigés ; notebook de validation et risque |
 | Deep Learning | Réseaux de neurones et rétropropagation | Adjoints, softmax stable, tests de gradient, Jacobiennes ; 5 exercices corrigés ; réseau NumPy entraîné |
+| Mathématiques | Optimisation convexe et conditions KKT | Dualité, Slater, GD, Nesterov, Newton ; 5 exercices corrigés ; étude de conditionnement et certificats KKT |
 
 Les PDF sont réellement compilés avec LuaLaTeX. Les notebooks sont exécutés avec `nbclient` dans un noyau propre ; les figures et sorties sont conservées. Les exemples sont synthétiques et leurs limites sont documentées. Les tests logiciels ne valent pas une relecture scientifique indépendante.
 
@@ -134,3 +135,5 @@ Le workflow `science.yml` permet de reproduire les artefacts lourds à la demand
 Consulter `PROGRESS.md` pour le dernier état vérifié et `AGENTS.md` pour les conventions. Le programme des 28 modules demeure une feuille de route ; il n’est plus le périmètre de cette livraison. Les notebooks actuels utilisent une seule graine par expérience et ne constituent pas une étude de variabilité entre entraînements.
 
 Aucune licence n’est choisie à la place du propriétaire : le code et les contenus doivent recevoir leurs conditions de réutilisation avant une diffusion sous licence ouverte. Les références bibliographiques restent la propriété de leurs auteurs et éditeurs.
+
+Les protections permanentes et la procédure de revue avant publication sont décrites dans `SECURITY.md`. Les dépendances scientifiques sont inventoriées dans `reports/dependency-licenses.json`.

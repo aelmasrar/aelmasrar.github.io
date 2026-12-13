@@ -1,3 +1,4 @@
+import { modules } from "../../src/lib/catalog";
 import { test,expect } from "@playwright/test";
 test("accueil, catalogue, recherche, cours et ressources",async({page,request},testInfo)=>{
  const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
@@ -6,7 +7,7 @@ test("accueil, catalogue, recherche, cours et ressources",async({page,request},t
  await page.getByRole("link",{name:"Explorer les modules"}).click();
  await expect(page.getByRole("heading",{level:1,name:"Le catalogue scientifique."})).toBeVisible();
  await expect.poll(async()=>(await page.getByRole("heading",{level:1}).boundingBox())?.y??0).toBeGreaterThanOrEqual(70);
- await page.getByRole("textbox",{name:"Rechercher dans les modules"}).fill("ridge");
+ await page.getByRole("textbox",{name:"Rechercher dans les modules"}).fill("Regularized Regression");
  await expect(page.getByRole("status")).toContainText("1 module");
  await page.getByRole("link",{name:/Modèles linéaires et régression régularisée/}).last().click();
  await expect(page.locator(".katex").first()).toBeVisible();
@@ -19,8 +20,8 @@ test("accueil, catalogue, recherche, cours et ressources",async({page,request},t
 });
 test("filtre depuis accueil, thème et notebook exécuté",async({page},testInfo)=>{
  await page.goto("./?ignored=1");
- await page.getByRole("link",{name:/03.*Deep Learning.*1 module/}).click();
- await expect(page.getByRole("status")).toHaveText("1 module");
+ await page.getByRole("link",{name:/03.*Deep Learning.*\d+ module/}).click();
+ await expect(page.getByRole("status")).toContainText(`${modules.filter(m=>m.domain==="deep-learning").length} module`);
  await page.getByRole("button",{name:"Changer le thème clair ou sombre"}).click();
  await page.screenshot({path:`tmp/visual/catalog-theme-${testInfo.project.name}.png`,fullPage:true});
  const theme=await page.locator("html").getAttribute("data-theme");await page.reload();await expect(page.locator("html")).toHaveAttribute("data-theme",theme!);
@@ -36,3 +37,19 @@ test("navigation latérale et copie de code",async({page,isMobile,context})=>{
  await expect(page.locator(".toc").getByRole("navigation",{name:"Table des matières"})).toBeVisible();
  const box=await page.locator(".course-header").boundingBox();expect(box!.width).toBeGreaterThan(250);
 });
+for(const module of modules){
+ test(`ressources complètes : ${module.slug}`,async({page,request})=>{
+  await page.goto(`./modules/${module.slug}/`);
+  await expect(page.getByRole("heading",{level:1,name:module.title})).toBeVisible();
+  await expect(page.locator(".scientific-prose .katex").first()).toBeVisible();
+  const pdf=page.getByRole("link",{name:"Consulter le PDF"});
+  expect((await request.get((await pdf.getAttribute("href"))!)).ok()).toBeTruthy();
+  await page.getByRole("link",{name:"Exercices 05"}).click();
+  await expect(page.getByRole("heading",{level:2})).toHaveCount(5);
+  await page.getByRole("link",{name:"Corrections 05"}).click();
+  await expect(page.getByRole("heading",{level:2})).toHaveCount(5);
+  await page.goto(`./notebooks/${module.slug}/`);
+  await expect(page.frameLocator("iframe").locator("h1")).toHaveCount(1);
+  await expect(page.frameLocator("iframe").locator("img").first()).toBeVisible();
+ });
+}

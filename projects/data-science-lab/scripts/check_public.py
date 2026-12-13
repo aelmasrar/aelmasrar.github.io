@@ -4,9 +4,10 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,urldefrag
 from urllib.request import Request,urlopen
 from concurrent.futures import ThreadPoolExecutor
-import json,sys,hashlib,re
+import json,sys,hashlib,re,argparse
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'out'
-BASE=(sys.argv[1] if len(sys.argv)>1 else 'https://aelmasrar.github.io/data-science-lab/').rstrip('/')+'/'
+parser=argparse.ArgumentParser();parser.add_argument('url',nargs='?',default='https://aelmasrar.github.io/data-science-lab/');parser.add_argument('--catalog',default='content/catalog.json');args=parser.parse_args()
+BASE=args.url.rstrip('/')+'/'
 ORIGIN=urlsplit(BASE).netloc
 class Links(HTMLParser):
  def __init__(self):super().__init__();self.urls=[]
@@ -40,7 +41,7 @@ def check(url):
 with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(check,sorted(urls)))
 errors=[r for r in results if r.get('status')!=200]
 pdf_checks=[]
-for m in json.loads((ROOT/'content/catalog.json').read_text()):
+for m in json.loads((ROOT/args.catalog).read_text()):
  url=urljoin(BASE,'pdfs/'+m['slug']+'.pdf')
  with urlopen(url,timeout=20) as response:data=response.read()
  expected=(ROOT/'public/pdfs'/f'{m["slug"]}.pdf').read_bytes()

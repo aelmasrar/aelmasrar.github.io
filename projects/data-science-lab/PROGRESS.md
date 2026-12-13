@@ -1,6 +1,6 @@
 # Data Science Lab — état vérifié de la première version
 
-Mise à jour : 13 décembre 2026. Périmètre révisé : trois domaines, un cours avancé et un notebook exécuté par domaine, cinq exercices corrigés par domaine. L'ancien programme de 28 modules est conservé dans `content/roadmap.json` ; il n'est pas publié comme un ensemble de cours disponibles.
+Mise à jour : 14 décembre 2026. Périmètre révisé : trois domaines, un cours avancé et un notebook exécuté par domaine, cinq exercices corrigés par domaine. L'ancien programme de 28 modules est conservé dans `content/roadmap.json` ; il n'est pas publié comme un ensemble de cours disponibles.
 
 ## Préservation du projet
 
@@ -75,3 +75,25 @@ Le workflow autonome se trouve dans `.github/workflows/pages.yml`. La variante d
 - Organiser une relecture scientifique indépendante : aucune validation humaine n'est revendiquée.
 - Choisir les licences du code et des contenus avec le propriétaire.
 - Enrichir progressivement le catalogue et les expériences ; aucun des 25 modules supplémentaires n'est déclaré terminé.
+
+## Phase 2 — publication progressive
+
+Le module 4, **Optimisation convexe et conditions KKT**, est terminé : cours,
+cinq exercices corrigés, PDF LuaLaTeX de 10 pages inspecté, notebook exécuté de
+27 cellules. Il couvre Slater, les KKT, les vitesses de GD, Nesterov sur les
+quadratiques et Newton avec Armijo. Les expériences utilisent trois graines,
+trois conditionnements, des chronométrages répétés et une comparaison à SciPy.
+Le notebook mesure 14 450 évaluations médianes pour GD contre 553 pour Nesterov
+à un conditionnement de 1 000, sur cette famille contrôlée ; aucune supériorité
+universelle n'est revendiquée.
+
+La confidentialité est contrôlée par Gitleaks et par un audit des sources,
+notebooks, PDF, figures et export. Aucun secret détecté dans les fichiers ou
+l'historique examiné. Un ancien chemin local de `PROGRESS.md` reste dans des
+versions historiques ; la version courante est corrigée. Les détails internes
+ne sont pas versionnés. Voir `SECURITY.md` pour les contrôles permanents.
+
+Modules 5 à 9 restant à produire : estimation statistique et inférence bayésienne,
+régression robuste, SVM et noyaux, optimisation des réseaux, attention et
+Transformers. Le catalogue public ne contient que les unités vérifiées.
+L'approfondissement des trois notebooks initiaux reste à réaliser.

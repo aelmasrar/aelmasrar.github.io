@@ -59,5 +59,307 @@
       "validation_size": 108,
       "test_size": 108
     }
+  },
+  {
+    "slug": "optimization",
+    "codeCells": 15,
+    "status": "succeeded",
+    "durationSeconds": 2.39,
+    "metrics": {
+      "summary": [
+        "À kappa=1000 : GD 14450 évaluations médianes du critère, Nesterov 553, sur trois graines.",
+        "Pire erreur de solution sur les neuf quadratiques : 1e-07.",
+        "Résidu KKT maximal du problème contraint : 2.22e-16 ; écart d’objectif SciPy 5.88e-15."
+      ],
+      "quadratic_runs": [
+        {
+          "kappa": 10,
+          "seed": 0,
+          "method": "GD",
+          "criterion_evaluations": 142,
+          "gradient_norm": 8.948158501210865e-08,
+          "solution_error": 8.468378218141823e-08,
+          "seconds_median": 0.0009100419993046671,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 0,
+          "method": "Nesterov",
+          "criterion_evaluations": 47,
+          "gradient_norm": 7.888641578346309e-08,
+          "solution_error": 7.682572956261028e-08,
+          "seconds_median": 0.00022716700004821178,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 0,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 1.580118849929844e-15,
+          "solution_error": 4.744904746134193e-16,
+          "seconds_median": 2.312499964318704e-05,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 1,
+          "method": "GD",
+          "criterion_evaluations": 161,
+          "gradient_norm": 9.978970864638038e-08,
+          "solution_error": 9.973843166619556e-08,
+          "seconds_median": 0.000713542000084999,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 1,
+          "method": "Nesterov",
+          "criterion_evaluations": 53,
+          "gradient_norm": 9.492496285905623e-08,
+          "solution_error": 9.486314510032572e-08,
+          "seconds_median": 0.0002550000008341158,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 1,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 1.8038988979531736e-15,
+          "solution_error": 1.0338020479710257e-15,
+          "seconds_median": 1.7499998648418114e-05,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 2,
+          "method": "GD",
+          "criterion_evaluations": 122,
+          "gradient_norm": 9.528625337157202e-08,
+          "solution_error": 8.791219914160515e-08,
+          "seconds_median": 0.000548707999769249,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 2,
+          "method": "Nesterov",
+          "criterion_evaluations": 43,
+          "gradient_norm": 9.328899348458984e-08,
+          "solution_error": 7.028983073911574e-08,
+          "seconds_median": 0.0002132499994331738,
+          "converged": true
+        },
+        {
+          "kappa": 10,
+          "seed": 2,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 1.5895974606912448e-15,
+          "solution_error": 5.097135955591513e-16,
+          "seconds_median": 1.766700006555766e-05,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 0,
+          "method": "GD",
+          "criterion_evaluations": 1440,
+          "gradient_norm": 9.991859016656975e-08,
+          "solution_error": 9.967830957286746e-08,
+          "seconds_median": 0.006430417000956368,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 0,
+          "method": "Nesterov",
+          "criterion_evaluations": 167,
+          "gradient_norm": 9.864436521124245e-08,
+          "solution_error": 8.985842715719986e-08,
+          "seconds_median": 0.0008434579995082458,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 0,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 1.6884517629351666e-14,
+          "solution_error": 2.3914935841127266e-15,
+          "seconds_median": 1.8583999917609617e-05,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 1,
+          "method": "GD",
+          "criterion_evaluations": 1678,
+          "gradient_norm": 9.990137376562636e-08,
+          "solution_error": 9.990081427151929e-08,
+          "seconds_median": 0.00757379199967545,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 1,
+          "method": "Nesterov",
+          "criterion_evaluations": 190,
+          "gradient_norm": 9.371266819890093e-08,
+          "solution_error": 9.352757192266834e-08,
+          "seconds_median": 0.0009946250011125812,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 1,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 2.1463801355982377e-14,
+          "solution_error": 7.496228905485201e-15,
+          "seconds_median": 1.67500002135057e-05,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 2,
+          "method": "GD",
+          "criterion_evaluations": 1224,
+          "gradient_norm": 9.957988823921488e-08,
+          "solution_error": 9.883537127294512e-08,
+          "seconds_median": 0.005538542000067537,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 2,
+          "method": "Nesterov",
+          "criterion_evaluations": 155,
+          "gradient_norm": 8.810547637961253e-08,
+          "solution_error": 5.098547325611649e-08,
+          "seconds_median": 0.0007953339991217945,
+          "converged": true
+        },
+        {
+          "kappa": 100,
+          "seed": 2,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 2.5726529098975416e-14,
+          "solution_error": 5.462932604310737e-15,
+          "seconds_median": 1.820800025598146e-05,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 0,
+          "method": "GD",
+          "criterion_evaluations": 14450,
+          "gradient_norm": 9.996471746757116e-08,
+          "solution_error": 9.996290865469369e-08,
+          "seconds_median": 0.0648271250011021,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 0,
+          "method": "Nesterov",
+          "criterion_evaluations": 553,
+          "gradient_norm": 9.655429622799483e-08,
+          "solution_error": 7.432116040642979e-08,
+          "seconds_median": 0.002764791999652516,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 0,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 1.5136603361137222e-13,
+          "solution_error": 1.437452123576589e-14,
+          "seconds_median": 2.2500000341096893e-05,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 1,
+          "method": "GD",
+          "criterion_evaluations": 16846,
+          "gradient_norm": 9.999848443410306e-08,
+          "solution_error": 9.999853426111298e-08,
+          "seconds_median": 0.07500508299926878,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 1,
+          "method": "Nesterov",
+          "criterion_evaluations": 620,
+          "gradient_norm": 9.914813678456203e-08,
+          "solution_error": 9.885199486519081e-08,
+          "seconds_median": 0.0032226670009549707,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 1,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 2.3190813067753296e-13,
+          "solution_error": 3.863721586748764e-14,
+          "seconds_median": 2.2916001398698427e-05,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 2,
+          "method": "GD",
+          "criterion_evaluations": 12265,
+          "gradient_norm": 9.993298602650264e-08,
+          "solution_error": 9.991955428019505e-08,
+          "seconds_median": 0.0551949999990029,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 2,
+          "method": "Nesterov",
+          "criterion_evaluations": 521,
+          "gradient_norm": 9.881975297384451e-08,
+          "solution_error": 3.395851979873502e-08,
+          "seconds_median": 0.002702792000491172,
+          "converged": true
+        },
+        {
+          "kappa": 1000,
+          "seed": 2,
+          "method": "Newton",
+          "criterion_evaluations": 2,
+          "gradient_norm": 3.2532073257702307e-13,
+          "solution_error": 8.967042385407893e-14,
+          "seconds_median": 2.1082998500787653e-05,
+          "converged": true
+        }
+      ],
+      "kkt": {
+        "stationarity": 0.0,
+        "equality": 0.0,
+        "primal_inequality": 0.0,
+        "dual_feasibility": 2.220446049250313e-16,
+        "complementarity": 1.517667842377176e-16
+      },
+      "scipy_objective_gap": 5.88418203051333e-15,
+      "scipy_seconds": 0.0005580409997492097,
+      "nonlinear_armijo_steps": [
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
   }
 ]
