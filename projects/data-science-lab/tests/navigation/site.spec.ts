@@ -37,10 +37,10 @@ test("navigation latérale et copie de code",async({page,isMobile,context})=>{
  await expect(page.locator(".toc").getByRole("navigation",{name:"Table des matières"})).toBeVisible();
  const box=await page.locator(".course-header").boundingBox();expect(box!.width).toBeGreaterThan(250);
 });
-for(const module of modules){
- test(`ressources complètes : ${module.slug}`,async({page,request})=>{
-  await page.goto(`./modules/${module.slug}/`);
-  await expect(page.getByRole("heading",{level:1,name:module.title})).toBeVisible();
+for(const courseModule of modules){
+ test(`ressources complètes : ${courseModule.slug}`,async({page,request})=>{
+  await page.goto(`./modules/${courseModule.slug}/`);
+  await expect(page.getByRole("heading",{level:1,name:courseModule.title})).toBeVisible();
   await expect(page.locator(".scientific-prose .katex").first()).toBeVisible();
   const pdf=page.getByRole("link",{name:"Consulter le PDF"});
   expect((await request.get((await pdf.getAttribute("href"))!)).ok()).toBeTruthy();
@@ -48,7 +48,7 @@ for(const module of modules){
   await expect(page.getByRole("heading",{level:2})).toHaveCount(5);
   await page.getByRole("link",{name:"Corrections 05"}).click();
   await expect(page.getByRole("heading",{level:2})).toHaveCount(5);
-  await page.goto(`./notebooks/${module.slug}/`);
+  await page.goto(`./notebooks/${courseModule.slug}/`);
   await expect(page.frameLocator("iframe").locator("h1")).toHaveCount(1);
   await expect(page.frameLocator("iframe").locator("img").first()).toBeVisible();
  });
