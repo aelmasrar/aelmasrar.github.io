@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+tmp/
+.venv/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+reports/navigation.json

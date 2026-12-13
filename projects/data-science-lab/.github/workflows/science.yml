@@ -1,0 +1,38 @@
+name: Recompiler les ressources scientifiques
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+          cache: pip
+          cache-dependency-path: requirements-notebooks.txt
+      - name: Outils de composition
+        run: sudo apt-get update && sudo apt-get install -y pandoc poppler-utils texlive-luatex texlive-lang-french texlive-fonts-recommended texlive-latex-extra
+      - name: Environnement scientifique
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-notebooks.txt
+      - name: Reproduire les notebooks et les figures
+        run: |
+          .venv/bin/python scripts/generate_figures.py
+          .venv/bin/python scripts/create_notebooks.py
+          .venv/bin/python scripts/execute_notebooks.py
+      - name: Compiler les cours LaTeX
+        run: .venv/bin/python scripts/build_pdfs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ressources-scientifiques
+          path: |
+            public/
+            latex/modules/
+            notebooks/
+            content/notebooks.json
+            reports/pdfs.json
+            reports/notebooks.json

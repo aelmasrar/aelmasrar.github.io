@@ -1,0 +1,148 @@
+## 1. Pourquoi décomposer une matrice ?
+
+Une matrice de données $A\in\mathbb R^{m\times n}$ est à la fois un tableau de mesures et un opérateur entre espaces euclidiens. Résoudre $Ax\simeq b$, réduire la dimension ou retirer du bruit revient à étudier les directions que cet opérateur amplifie ou écrase. Le rang exact ne suffit pas : une valeur singulière positive mais très petite peut rendre une inversion inutilisable à la précision des données.
+
+Nous construisons la décomposition en valeurs singulières (singular value decomposition, SVD), démontrons les propriétés d'approximation et relions la pseudo-inverse à la stabilité numérique. Le périmètre est celui des matrices réelles finies. Il ne faut pas transposer sans précaution ces arguments à des opérateurs non compacts en dimension infinie.
+
+**Prérequis.** Produit scalaire euclidien, théorème spectral des matrices symétriques réelles, rang, noyau et orthogonalité. Nous notons $\|A\|_2=\sup_{\|x\|_2=1}\|Ax\|_2$ et $\|A\|_F^2=\operatorname{tr}(A^\top A)$.
+
+## 2. La SVD : existence et géométrie
+
+<Theorem title="Existence de la décomposition singulière">
+
+Pour toute matrice réelle $A\in\mathbb R^{m\times n}$ de rang $r$, il existe des familles orthonormales $u_1,\ldots,u_r$ et $v_1,\ldots,v_r$, et des réels $\sigma_1\ge\cdots\ge\sigma_r>0$, tels que
+
+$$
+A=\sum_{j=1}^r\sigma_j u_jv_j^\top=U_r\Sigma_rV_r^\top.
+$$
+
+Les $\sigma_j^2$ sont les valeurs propres strictement positives de $A^\top A$, avec multiplicité. La décomposition n'est pas unique lorsque des valeurs singulières coïncident ; même dans le cas simple, les signes des vecteurs peuvent changer simultanément.
+
+</Theorem>
+
+<Proof title="Construction à partir du théorème spectral">
+
+1. La matrice $A^\top A$ est symétrique et positive : $x^\top A^\top Ax=\|Ax\|_2^2\ge0$. Elle possède donc une base orthonormale de vecteurs propres $v_j$ et des valeurs propres $\lambda_j\ge0$.
+2. Pour $\lambda_j>0$, poser $\sigma_j=\sqrt{\lambda_j}$ et $u_j=Av_j/\sigma_j$. Alors $u_i^\top u_j=v_i^\top A^\top Av_j/(\sigma_i\sigma_j)=\delta_{ij}$.
+3. Si $\lambda_j=0$, l'identité $\|Av_j\|_2^2=0$ donne $Av_j=0$. En développant un vecteur quelconque dans la base des $v_j$, on obtient $Ax=\sum_{j=1}^r\sigma_j u_j(v_j^\top x)$, ce qui prouve l'égalité matricielle.
+4. Les familles peuvent être complétées en bases orthonormales de $\mathbb R^m$ et $\mathbb R^n$. Cela donne la version complète $A=U\Sigma V^\top$, avec $\Sigma$ rectangulaire.
+
+</Proof>
+
+Géométriquement, $V^\top$ change de repère dans l'espace d'entrée, $\Sigma$ dilate des axes orthogonaux, puis $U$ change de repère en sortie. L'image de la sphère unité est un ellipsoïde éventuellement aplati. Les axes écrasés correspondent au noyau. La norme spectrale est $\sigma_1$ et la norme de Frobenius vaut $\sqrt{\sum_j\sigma_j^2}$.
+
+![Ellipse image du cercle unité par une matrice symétrique de valeurs propres 3 et 1 ; directions principales orthogonales.](/figures/svd.png)
+
+*Figure 1. Construction originale : l'image du cercle révèle les deux échelles de l'opérateur. Le script de figure fixe la matrice et les axes.*
+
+## 3. Projections et moindres carrés
+
+<Definition title="Pseudo-inverse et projecteurs">
+
+La pseudo-inverse de Moore–Penrose est $A^+=V_r\Sigma_r^{-1}U_r^\top$. Les matrices $P=AA^+=U_rU_r^\top$ et $Q=A^+A=V_rV_r^\top$ sont les projecteurs orthogonaux sur $\operatorname{Im}(A)$ et $\operatorname{Im}(A^\top)$.
+
+</Definition>
+
+Ces projecteurs vérifient $P^2=P=P^\top$ et $Q^2=Q=Q^\top$, par orthonormalité. Toute projection orthogonale $P$ vérifie la décomposition pythagoricienne $\|b\|^2=\|Pb\|^2+\|(I-P)b\|^2$ ; cette identité n'est pas valable pour un projecteur oblique quelconque.
+
+<Proposition title="Toutes les solutions des moindres carrés">
+
+Pour toute matrice $A$ et tout $b\in\mathbb R^m$, les minimisateurs de $\|Ax-b\|_2^2$ sont exactement
+
+$$
+x=A^+b+z,\qquad z\in\ker A.
+$$
+
+Le vecteur $A^+b$ est l'unique minimisateur de norme euclidienne minimale. Le minimisateur des moindres carrés est unique si et seulement si $A$ est de rang colonne plein.
+
+</Proposition>
+
+<Proof title="Décomposition orthogonale du résidu">
+
+Écrire $b=Pb+(I-P)b$. Les vecteurs $Ax-Pb$ et $(I-P)b$ sont orthogonaux car le premier appartient à l'image de $A$ et le second à son orthogonal. Ainsi $\|Ax-b\|^2=\|Ax-Pb\|^2+\|(I-P)b\|^2$. Le minimum est atteint lorsque $Ax=Pb$, ce qui équivaut à $A(x-A^+b)=0$. Enfin $A^+b$ appartient à $\operatorname{Im}(A^\top)=(\ker A)^\perp$ ; donc $\|A^+b+z\|^2=\|A^+b\|^2+\|z\|^2$. La norme est minimale uniquement pour $z=0$.
+
+</Proof>
+
+Les équations normales $A^\top Ax=A^\top b$ caractérisent aussi les minimisateurs, sans exiger que $A^\top A$ soit inversible. Inverser explicitement cette matrice ajoute une opération inutile et, à rang plein, son conditionnement spectral est le carré de celui de $A$.
+
+<Example title="Rang déficient et choix de norme minimale">
+
+Avec $A=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ et $b=(1,0)^\top$, l'image est portée par $(1,2)^\top$. La projection de $b$ vaut $(1,2)^\top/5$. Les solutions vérifient $x_1+x_2=1/5$ ; la solution de norme minimale est $(1/10,1/10)^\top$. Le résidu vaut $(4/5,-2/5)^\top$ et sa norme au carré est $4/5$. On contrôle directement que $A^\top(b-Ax)=0$.
+
+</Example>
+
+## 4. Approximation optimale de rang faible
+
+<Theorem title="Eckart–Young pour les normes 2 et Frobenius">
+
+Soit $0\le k<r$. La troncature $A_k=\sum_{j=1}^k\sigma_j u_jv_j^\top$ minimise l'erreur parmi les matrices $B$ de rang au plus $k$. Les minima sont
+
+$$
+\min_{\operatorname{rang}(B)\le k}\|A-B\|_2=\sigma_{k+1},\qquad
+\min_{\operatorname{rang}(B)\le k}\|A-B\|_F^2=\sum_{j>k}\sigma_j^2.
+$$
+
+</Theorem>
+
+<Proof title="Borne inférieure spectrale puis borne de Frobenius">
+
+Pour la norme 2, poser $E=\operatorname{span}(v_1,\ldots,v_{k+1})$. La restriction de $B$ à $E$ a un noyau non nul par le théorème du rang. Il existe donc $x\in E$, $\|x\|=1$, tel que $Bx=0$. Alors $\|(A-B)x\|^2=\|Ax\|^2=\sum_{j=1}^{k+1}\sigma_j^2(v_j^\top x)^2\ge\sigma_{k+1}^2$. La troncature atteint cette borne.
+
+Pour la norme de Frobenius, soit $P_B$ le projecteur sur l'image de $B$, de rang $d\le k$. La contraction par $I-P_B$ donne $\|A-B\|_F^2\ge\|(I-P_B)A\|_F^2=\|A\|_F^2-\operatorname{tr}(P_BAA^\top)$. Dans une base propre de $AA^\top$, écrire $a_j=u_j^\top P_Bu_j$. On a $0\le a_j\le1$ et $\sum_{j=1}^m a_j=d\le k$. Comme les $\sigma_j^2$ sont décroissantes, déplacer du poids vers les premiers indices augmente la somme ; donc $\sum_j\sigma_j^2a_j\le\sum_{j=1}^k\sigma_j^2$. Cela donne la borne annoncée. L'orthogonalité des termes singuliers montre que $A_k$ l'atteint.
+
+</Proof>
+
+L'optimalité est liée aux normes choisies. Elle ne dit pas que la troncature préserve une variable cible, des groupes minoritaires ou une structure causale. Si $\sigma_k=\sigma_{k+1}$, plusieurs sous-espaces donnent une approximation optimale : interpréter un axe individuel peut alors être trompeur.
+
+## 5. Conditionnement et perturbations
+
+Pour $A$ de rang colonne plein, définir $\kappa_2(A)=\sigma_1/\sigma_n$. Si $b$ est remplacé par $b+e$ en gardant $A$ fixe, la solution minimale change exactement de $A^+e$, donc
+
+$$
+\|\widehat x-x\|_2\le\frac{\|e\|_2}{\sigma_n}.
+$$
+
+Cette borne est atteinte pour $e$ aligné avec $u_n$. Elle porte sur l'erreur absolue et n'exige pas que le système soit carré. Une borne relative utilisant $\kappa_2(A)$ demande des précautions lorsque le résidu du problème initial n'est pas nul.
+
+<Proposition title="Perturbation des valeurs singulières">
+
+Pour deux matrices de mêmes dimensions $A$ et $A+E$, chaque valeur singulière ordonnée vérifie $|\sigma_j(A+E)-\sigma_j(A)|\le\|E\|_2$.
+
+</Proposition>
+
+<Proof title="Principe min-max et inégalité triangulaire">
+
+Pour tout vecteur unitaire, $\|(A+E)x\|\le\|Ax\|+\|E\|_2$. Dans la caractérisation min-max $\sigma_j(A)=\min_{\dim S=n-j+1}\max_{x\in S,\|x\|=1}\|Ax\|$, lorsque $j\le\min(m,n)$, cette majoration donne $\sigma_j(A+E)\le\sigma_j(A)+\|E\|_2$. Échanger les deux matrices donne l'autre sens. La caractérisation provient de la base des vecteurs singuliers et du même argument d'intersection de sous-espaces que dans la preuve précédente.
+
+</Proof>
+
+Cette stabilité des valeurs singulières ne garantit pas celle des vecteurs. Lorsque deux valeurs sont proches, une petite perturbation peut faire tourner leurs vecteurs associés. Une valeur singulière observée sous le niveau du bruit ne constitue donc pas une preuve de direction identifiable.
+
+## 6. Filtrage spectral et algorithme
+
+La SVD tronquée fournit $x_k=\sum_{j=1}^k(u_j^\top b/\sigma_j)v_j$. Sous le modèle $b=Ax_\star+e$, avec bruit centré de covariance $\tau^2I_m$, son erreur moyenne sur les coefficients vaut
+
+$$
+\mathbb E\|x_k-x_\star\|^2=
+\sum_{j=k+1}^{n}(v_j^\top x_\star)^2+
+\tau^2\sum_{j=1}^k\sigma_j^{-2},
+$$
+
+si les $v_j$ sont complétés en base orthonormale et $k\le r$. Le premier terme est un biais de troncature, le second une variance amplifiée. L'espérance est seulement sur le bruit, à matrice et coefficient fixés. Ajouter des directions ne réduit pas nécessairement cette erreur.
+
+```text
+Entrées : A (m × n), b (m), seuil relatif tol > 0
+U, s, Vt ← SVD réduite(A)
+garder ← indices j tels que s[j] > tol × s[0]
+c ← U[:, garder]ᵀ b
+x ← Vt[garder, :]ᵀ (c / s[garder])
+retourner x, ||A x - b||₂, nombre de directions gardées
+```
+
+Une SVD dense coûte $O(mn\min(m,n))$ opérations avec les algorithmes classiques. Une QR est adaptée aux moindres carrés de rang plein quand le diagnostic spectral complet n'est pas nécessaire. Le seuil relatif n'est pas universel : il doit tenir compte de la précision arithmétique et du niveau d'incertitude des mesures.
+
+## 7. Du cours à l’expérience
+
+Le notebook associé construit une matrice à spectre contrôlé, compare les erreurs de résolution et vérifie l'identité d'Eckart–Young. Les directions et le bruit sont produits avec une graine fixée. Les résultats décrivent ce problème synthétique, sans constituer un classement général des solveurs.
+
+Une suite logique consiste à examiner les méthodes de Krylov pour les matrices creuses, les approximations aléatoires de rang faible et les bornes de perturbation des sous-espaces avec hypothèse de séparation spectrale. Ces sujets dépassent le périmètre démontré ici.

@@ -1,0 +1,164 @@
+## 1. Calculer un gradient n’est pas encore apprendre
+
+L'entraînement d'un réseau repose sur deux problèmes distincts : calculer la dérivée d'une fonction composée, puis utiliser cette information pour réduire un risque. La rétropropagation (backpropagation) résout le premier par accumulation d'adjoints sur un graphe. Elle ne garantit ni convergence vers un minimum global ni généralisation hors des données d'entraînement.
+
+Nous dérivons un réseau dense de classification, construisons une perte numériquement stable et analysons les produits de Jacobiennes. Tous les calculs sont en dimension finie. Les activations sont supposées différentiables aux points considérés ; avec ReLU, le point zéro nécessite une convention de sous-gradient et les tests de dérivée doivent éviter les changements de branche.
+
+**Prérequis.** Différentielle de Fréchet, produit scalaire de Frobenius $\langle A,B\rangle_F=\operatorname{tr}(A^\top B)$, règle de chaîne, normes d'opérateurs et probabilités discrètes. Le notebook utilise $\tanh$, lisse sur $\mathbb R$, afin d'isoler les erreurs de dérivation des difficultés de non-différentiabilité.
+
+## 2. Un réseau et ses dimensions
+
+Une observation est un vecteur ligne. Pour un lot de $n$ observations, $X\in\mathbb R^{n\times d}$, un réseau à une couche cachée s'écrit
+
+$$
+A=XW_1+\mathbf1_n b_1^\top,\quad
+H=\phi(A),\quad
+Z=HW_2+\mathbf1_n b_2^\top,
+$$
+
+avec $W_1\in\mathbb R^{d\times h}$, $b_1\in\mathbb R^h$, $W_2\in\mathbb R^{h\times c}$ et $b_2\in\mathbb R^c$. L'activation $\phi$ agit coordonnée par coordonnée. $Z\in\mathbb R^{n\times c}$ contient des scores, appelés logits. La matrice cible $Y$ contient une seule valeur un par ligne, et zéro ailleurs.
+
+<Definition title="Softmax et entropie croisée">
+
+Pour un score $z\in\mathbb R^c$, $p_j(z)=e^{z_j}/\sum_k e^{z_k}$. Pour une cible one-hot $y$,
+
+$$
+\ell(z,y)=\log\left(\sum_k e^{z_k}\right)-\sum_j y_jz_j,
+\qquad
+\mathcal L=\frac1n\sum_{i=1}^n\ell(Z_i,Y_i).
+$$
+
+</Definition>
+
+La perte correspond à un logarithme négatif de vraisemblance pour un modèle catégoriel conditionnel. Elle ne suppose pas que le modèle probabiliste soit bien spécifié pour être calculée ; cette spécification devient importante pour interpréter les probabilités comme estimations calibrées de la loi réelle.
+
+## 3. Dérivée et courbure de la perte
+
+<Proposition title="Gradient et Hessienne par rapport aux logits">
+
+Pour toute cible one-hot $y$ et tout $z\in\mathbb R^c$,
+
+$$
+\nabla_z\ell=p-y,\qquad
+\nabla_z^2\ell=\operatorname{diag}(p)-pp^\top.
+$$
+
+La Hessienne est positive semi-définie, s'annule dans la direction $\mathbf1_c$ et sa norme spectrale est au plus $1/2$.
+
+</Proposition>
+
+<Proof title="Différencier la normalisation">
+
+Poser $s=\sum_k e^{z_k}$. La dérivée de $\log s$ par rapport à $z_j$ vaut $e^{z_j}/s=p_j$. Puis $\partial p_j/\partial z_k=p_j(\delta_{jk}-p_k)$ par la règle du quotient, d'où les deux formules.
+
+Pour tout $v$, $v^\top[\operatorname{diag}(p)-pp^\top]v=\sum_jp_jv_j^2-(\sum_jp_jv_j)^2$. C'est la variance de la variable prenant $v_j$ avec probabilité $p_j$, donc une quantité positive. Elle est nulle si toutes les coordonnées de $v$ sont égales.
+
+Si $a=\min_jv_j$, $b=\max_jv_j$ et $m=\sum_jp_jv_j$, l'inégalité $(v_j-a)(b-v_j)\ge0$ implique $\mathbb E[v_J^2]\le(a+b)m-ab$, donc $\operatorname{Var}(v_J)\le(b-m)(m-a)\le(b-a)^2/4$. Enfin $(b-a)^2\le2\|v\|_2^2$. Le quotient de Rayleigh est au plus $1/2$. Cela établit la borne spectrale.
+
+</Proof>
+
+La convexité en $z$ n'implique pas la convexité en tous les poids du réseau, car $Z$ dépend non linéairement des paramètres. Même un réseau linéaire factorisé $Z=XW_1W_2$ conduit généralement à un problème non convexe dans le couple $(W_1,W_2)$.
+
+## 4. Adjoints et rétropropagation matricielle
+
+<Theorem title="Gradients d'un réseau à une couche cachée">
+
+Sous les dimensions précédentes, si $\phi$ est différentiable sur les préactivations observées, poser
+
+$$
+G=\frac{P-Y}{n},\qquad D=(GW_2^\top)\odot\phi'(A).
+$$
+
+Alors
+
+$$
+\nabla_{W_2}\mathcal L=H^\top G,\quad
+\nabla_{b_2}\mathcal L=G^\top\mathbf1_n,\quad
+\nabla_{W_1}\mathcal L=X^\top D,\quad
+\nabla_{b_1}\mathcal L=D^\top\mathbf1_n.
+$$
+
+</Theorem>
+
+<Proof title="Transport des différentielles">
+
+1. La différentielle de la perte est $d\mathcal L=\langle G,dZ\rangle_F$, avec $G$ de taille $n\times c$.
+2. Comme $dZ=dH\,W_2+H\,dW_2+\mathbf1_n\,db_2^\top$, la cyclicité de la trace donne $d\mathcal L=\langle GW_2^\top,dH\rangle_F+\langle H^\top G,dW_2\rangle_F+\langle G^\top\mathbf1_n,db_2\rangle$.
+3. L'activation coordonnée par coordonnée donne $dH=\phi'(A)\odot dA$. Le produit de Hadamard est auto-adjoint pour le produit de Frobenius : l'adjoint en $A$ est donc $D$.
+4. Remplacer $dA$ par $X\,dW_1+\mathbf1_n\,db_1^\top$ fournit les deux derniers gradients. Les formes sont $h\times c$, $c$, $d\times h$ et $h$, exactement celles des paramètres.
+
+</Proof>
+
+La règle pratique est une conséquence de cette preuve : au cours du passage inverse, chaque nœud additionne les contributions de toutes ses utilisations. Oublier une branche d'un graphe ou diviser deux fois par $n$ donne un gradient incorrect, même si les dimensions sont compatibles.
+
+![Graphe du réseau X vers A puis H puis Z puis perte ; le flux inverse transporte G et D.](/figures/backprop.png)
+
+*Figure 1. Graphe de calcul original : les valeurs intermédiaires sont calculées vers l'avant et les adjoints vers l'arrière.*
+
+<Example title="Un réseau scalaire vérifiable">
+
+Prendre $x=1$, $w_1=0$, $b_1=0$, $w_2=2$, $b_2=0$, $h=\tanh(w_1x+b_1)$ et $z=w_2h+b_2$. Pour une classification binaire par sigmoid et cible $y=1$, $p=1/2$ et $d\ell/dz=-1/2$. Ainsi $d\ell/dw_2=(p-y)h=0$, $d\ell/db_2=-1/2$, et $d\ell/dw_1=(p-y)w_2(1-h^2)x=-1$. Un gradient nul pour un poids n'implique pas que tous les autres gradients soient nuls.
+
+</Example>
+
+## 5. Implémentation stable
+
+Le calcul naïf de $e^z$ déborde pour des logits suffisamment grands. Pour chaque ligne, poser $m=\max_j z_j$ ; alors
+
+$$
+\log\sum_j e^{z_j}=m+\log\sum_j e^{z_j-m}.
+$$
+
+Cette identité est exacte et les exponentielles ont des arguments non positifs. Pour calculer la perte, utiliser cette expression moins le logit cible, plutôt que former $-\log p_y$ après un softmax dont une probabilité pourrait être arrondie à zéro. Ajouter un epsilon arbitraire dans le logarithme change la fonction et donc son gradient.
+
+```python
+import numpy as np
+
+def softmax_loss(logits, targets):
+    shifted = logits - logits.max(axis=1, keepdims=True)
+    exponentials = np.exp(shifted)
+    normalizer = exponentials.sum(axis=1, keepdims=True)
+    probabilities = exponentials / normalizer
+    loss = np.mean(np.log(normalizer[:, 0])
+                   - shifted[np.arange(len(targets)), targets])
+    gradient = probabilities.copy()
+    gradient[np.arange(len(targets)), targets] -= 1.0
+    gradient /= len(targets)
+    return loss, gradient
+```
+
+Cette fonction est reprise dans le notebook et testée sur des scores extrêmes. Elle n'exécute rien dans le navigateur. Les entrées doivent être des logits finis et des indices de classes valides ; la stabilité de l'exponentielle ne corrige pas des valeurs non finies produites plus tôt dans le réseau.
+
+## 6. Vérifier une dérivée
+
+Pour un vecteur de paramètres $\theta$, une direction unitaire $v$ et un pas $t>0$, la différence centrée
+
+$$
+D_t=\frac{\mathcal L(\theta+tv)-\mathcal L(\theta-tv)}{2t}
+$$
+
+doit approcher $\nabla\mathcal L(\theta)^\top v$. Si la restriction de $\mathcal L$ à cette droite est trois fois continûment différentiable, Taylor donne une erreur de troncature $O(t^2)$. Une erreur absolue $O(u)$ dans chaque évaluation, où $u$ est une échelle d'arrondi, devient $O(u/t)$ après division. Réduire indéfiniment le pas dégrade donc le contrôle.
+
+Un test directionnel nécessite deux évaluations par direction, indépendamment du nombre de paramètres. Un contrôle coordonnée par coordonnée est plus coûteux mais localise mieux une faute. Les deux tests peuvent manquer une erreur : des directions particulières peuvent être orthogonales à l'écart de gradient. Le notebook emploie plusieurs directions et une gamme de pas, avec calcul en float64 et réseau sans aléa pendant la vérification.
+
+## 7. Profondeur, Jacobiennes et stabilité
+
+Pour une chaîne $h_\ell=\phi_\ell(W_\ell h_{\ell-1})$ en convention colonne, la Jacobienne locale est $J_\ell=D_\ell W_\ell$, où $D_\ell$ contient les dérivées des activations. L'adjoint de la couche $k$ se calcule par
+
+$$
+g_k=J_{k+1}^\top\cdots J_L^\top g_L,
+\qquad
+\|g_k\|_2\le\prod_{\ell=k+1}^L\|J_\ell\|_2\,\|g_L\|_2.
+$$
+
+Si toutes les normes locales sont au plus $q<1$, la borne décroît géométriquement avec la profondeur. Si elles sont supérieures à un, la borne permet une amplification, mais ne la prouve pas pour un gradient donné : les directions et l'alignement comptent. Pour des Jacobiennes carrées inversibles, une minoration par le produit des plus petites valeurs singulières est aussi disponible.
+
+Avec $\tanh$, $0<\phi'(a)\le1$, et les préactivations de grande valeur absolue conduisent à la saturation. Une initialisation préservant la variance moyenne ne contrôle pas nécessairement les valeurs singulières de tous les produits. Les connexions résiduelles et les normalisations changent ces opérateurs ; leurs garanties doivent être étudiées avec leurs hypothèses propres.
+
+## 8. Coût, entraînement et limites
+
+Pour le réseau décrit, le coût d'un passage avant et arrière est de l'ordre de $O(ndh+nhc)$, hors constantes des opérations élémentaires. Stocker $A,H$ coûte $O(nh)$ mémoire en plus des poids. Construire explicitement la Jacobienne de toutes les sorties par rapport à tous les paramètres serait beaucoup plus volumineux ; le reverse-mode calcule directement le produit vecteur-Jacobienne requis par une perte scalaire.
+
+Le notebook fixe une partition stratifiée entraînement/validation/test d'un jeu synthétique de cercles bruités. La normalisation est apprise uniquement sur l'entraînement. Le modèle est choisi avant l'exécution, la courbe de validation est montrée et le test n'est évalué qu'à la fin. Les probabilités restent celles d'un problème artificiel ; une précision mesurée sur ces données ne démontre ni calibration générale ni robustesse à un changement de distribution.
+
+Le gradient est vérifié indépendamment de la baisse de perte : une perte qui diminue peut être compatible avec un gradient mal normalisé ou partiellement erroné. Réciproquement, un gradient exact peut produire un mauvais entraînement avec un pas inadapté. Les exercices séparent ces deux questions.

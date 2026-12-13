@@ -1,0 +1,73 @@
+# Data Science Lab — état vérifié de la première version
+
+Mise à jour : 13 décembre 2026. Périmètre révisé : trois domaines, un cours avancé et un notebook exécuté par domaine, cinq exercices corrigés par domaine. L'ancien programme de 28 modules est conservé dans `content/roadmap.json` ; il n'est pas publié comme un ensemble de cours disponibles.
+
+## Préservation du travail
+
+- Le projet est dans `/Users/elmasraramine/data-science-lab`.
+- Les dossiers `../data-academy` et ses copies n'ont pas été modifiés.
+- Le squelette Next.js déjà créé a été finalisé, sans réinitialisation de ses sources.
+
+## Ressources scientifiques terminées
+
+| Domaine | Module | Cours MDX | Exercices/corrections | PDF compilé | Notebook |
+|---|---|---|---|---|---|
+| Mathématiques | `linear-algebra` | Rédigé avec preuves | 5 / 5 | 11 pages | Exécuté, 5 cellules de code |
+| Machine Learning | `linear-models` | Rédigé avec preuves | 5 / 5 | 11 pages | Exécuté, 5 cellules de code |
+| Deep Learning | `backpropagation` | Rédigé avec preuves | 5 / 5 | 11 pages | Exécuté, 6 cellules de code |
+
+Le nombre de pages inclut couverture, sommaire, cours, exercices, corrections et bibliographie. Les PDF sont de vrais documents LuaLaTeX, compilés en deux passes depuis les mêmes MDX que le site. Les dernières compilations ne signalent aucun débordement, caractère absent ou référence indéfinie. Les sources complètes sont dans `latex/modules/` et `public/sources/` ; les empreintes des fichiers et des contenus sont dans `reports/pdfs.json`.
+
+### Contenu démontré
+
+- Mathématiques : existence de la SVD, pseudo-inverse et minimisateurs de norme minimale, Eckart–Young pour les normes 2 et Frobenius, perturbations singulières, filtrage et risque de troncature. Exercices sur les spectres répétés, le blanchiment, les filtres oracle, le conditionnement et la rotation d'un axe.
+- Machine Learning : existence/unicité de ridge, filtres spectraux, risques des coefficients et de prédiction, interprétation bayésienne, identité PRESS et limites de GCV. Exercices sur les pénalités semi-définies, l'estimation de risque, le calcul exact de PRESS, les unités et une minimaxité restreinte.
+- Deep Learning : dérivée et courbure softmax, adjoints matriciels, accumulation sur un graphe, stabilité numérique, contrôles directionnels, produits de Jacobiennes. Exercices sur les poids partagés, la convexité, les selles profondes, le pas des différences finies et les blocs résiduels.
+
+### Exécutions effectivement obtenues
+
+- SVD : conditionnement construit proche de `1e8` ; risque de troncature théorique `0.0007201287`, Monte-Carlo `0.0007198817`, erreur-type `2.21e-7`, 4 000 répétitions. Le rang oracle 7 utilise la solution connue et n'est pas présenté comme une règle opérationnelle.
+- Ridge : écart maximal entre PRESS et réajustements `7.49e-15` ; risque de moyenne théorique `0.0392386`, Monte-Carlo `0.0392756`, erreur-type `0.000336`, 3 000 répétitions.
+- Rétropropagation : pire meilleure erreur absolue sur cinq directions `2.76e-12` ; perte d'entraînement `1.18627 → 0.10998` sur 1 200 itérations. La précision de test de 100 % concerne seulement 108 observations des anneaux synthétiques séparés par construction.
+
+Les sorties, métriques JSON et figures sont conservées. Les rendus HTML n'appellent aucun script distant. Aucun résultat de performance sur un jeu réel n'est annoncé. Les expériences utilisent une graine par protocole ; leur variabilité entre graines reste à étudier.
+
+## Interface terminée
+
+- Accueil éditorial responsive, trois domaines, cartes et statistiques issues du catalogue.
+- Navigation latérale hiérarchisée, menu mobile et navigation entre modules/parties.
+- Recherche locale insensible aux accents, filtres domaine/niveau et état sans résultat.
+- Thèmes clair/sombre persistants, focus clavier et lien d'évitement.
+- Cours MDX, KaTeX, Shiki, copie du code et tables des matières.
+- Consultation/téléchargement PDF, sources LaTeX et séparation énoncés/corrections.
+- Pages de notebooks avec problématique, compétences, prérequis, objectifs, résultats, figures, rendu HTML, téléchargement et Colab conditionnel au dépôt configuré.
+- Pages About, méthodologie et erreur 404.
+
+## Vérifications réalisées
+
+- `npm run typecheck` : réussi.
+- `npm run lint` : réussi, sans avertissement.
+- `npm test` : 15 tests réussis.
+- `npm run check:content` : 3 cours, 15 exercices/corrections, 711 expressions KaTeX, 3 PDF et 3 notebooks vérifiés.
+- `npm run build` : export statique réussi sous `/data-science-lab`.
+- `npm run check:export` : 23 fichiers HTML (pages applicatives, erreurs et rendus notebooks), 677 liens/ressources internes et 711 expressions rendues ; aucune cible ou ancre absente.
+- Playwright/Chrome : 6 tests réussis, ordinateur et mobile ; recherche, navigation, responsive, thèmes, ressources, copie de code et lecture des notebooks.
+- Audit npm après alignement de toutes les dépendances KaTeX : installation signalant 0 vulnérabilité.
+- PDF : rendu des 33 pages et inspection des planches ; corrections de la numérotation, de la table des matières et des caractères du pseudo-code.
+
+Node 26 émet un avertissement de dépréciation de `module.register()` dans l'outillage. Il n'empêche aucun contrôle. GitHub Actions utilise Node 24 LTS.
+
+## Publication
+
+Les autorisations du connecteur permettent l'écriture dans `aelmasrar/aelmasrar.github.io`, dont Pages est déjà actif. La CLI GitHub locale n'est pas authentifiée et l'accès navigateur est indisponible. Le déploiement préparé conserve la page personnelle et place le laboratoire sous `/data-science-lab/`, avec ses sources sous `projects/data-science-lab/`.
+
+État au moment de ce relevé : export prêt et vérifié ; transfert et publication en cours. L'URL publique sera consignée après vérification HTTP, pas avant.
+
+Le workflow autonome se trouve dans `.github/workflows/pages.yml`. La variante d'intégration au site personnel est `deploy/personal-pages.yml`. La reproduction des notebooks/PDF à la demande est décrite dans le README et dans `science.yml`.
+
+## Suite du projet
+
+- Confirmer le déploiement public et consigner son URL et son exécution GitHub Actions.
+- Organiser une relecture scientifique indépendante : aucune validation humaine n'est revendiquée.
+- Choisir les licences du code et des contenus avec le propriétaire.
+- Enrichir progressivement le catalogue et les expériences ; aucun des 25 modules supplémentaires n'est déclaré terminé.

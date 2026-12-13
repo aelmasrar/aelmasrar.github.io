@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "linear-algebra",
+    "codeCells": 5,
+    "status": "succeeded",
+    "durationSeconds": 1.14,
+    "metrics": {
+      "condition_number": 100000000.0793975,
+      "full_error": 91.45907975303632,
+      "oracle_rank": 7,
+      "oracle_error": 0.026633751354347774,
+      "risk_theory": 0.0007201287126384885,
+      "risk_monte_carlo": 0.0007198816631608617,
+      "monte_carlo_se": 2.214412273912575e-07,
+      "repetitions": 4000,
+      "normal_equation_error": 95.53086319499626
+    }
+  },
+  {
+    "slug": "linear-models",
+    "codeCells": 5,
+    "status": "succeeded",
+    "durationSeconds": 1.16,
+    "metrics": {
+      "selected_lambda": 0.3593813663804626,
+      "effective_df": 8.904824463029604,
+      "press": 0.19955372304821936,
+      "gcv": 0.20247681983564256,
+      "press_max_discrepancy": 7.494005416219807e-15,
+      "mean_risk_theory": 0.039238597350594956,
+      "mean_risk_mc": 0.039275625709643304,
+      "mc_se": 0.0003361432997624485,
+      "test_response_mse": 0.38603360231137246,
+      "repetitions": 3000
+    }
+  },
+  {
+    "slug": "backpropagation",
+    "codeCells": 6,
+    "status": "succeeded",
+    "durationSeconds": 1.27,
+    "metrics": {
+      "gradient_check_best_worst": 2.7584184936202405e-12,
+      "initial_train_loss": 1.1862725693471303,
+      "final_train_loss": 0.10997813536199824,
+      "validation_loss": 0.10972887881207198,
+      "test_loss": 0.1252871198241204,
+      "train_accuracy": 1.0,
+      "validation_accuracy": 1.0,
+      "test_accuracy": 1.0,
+      "iterations": 1200,
+      "learning_rate": 0.15,
+      "jacobian_norm_at_depth_40": {
+        "0.8": 0.00013292279957849217,
+        "1.0": 1.0,
+        "1.2": 1469.771567969085
+      },
+      "train_size": 324,
+      "validation_size": 108,
+      "test_size": 108
+    }
+  }
+]

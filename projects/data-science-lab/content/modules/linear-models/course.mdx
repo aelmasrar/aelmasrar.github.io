@@ -1,0 +1,162 @@
+## 1. Estimer dans des directions peu identifiables
+
+Dans un modèle linéaire $y=X\beta_\star+\varepsilon$, une faible valeur singulière de $X$ signifie que certaines variations des coefficients modifient peu les observations. Les moindres carrés peuvent alors amplifier le bruit. La régularisation ridge remplace le problème initial par un compromis explicite entre ajustement et norme des coefficients.
+
+La question n'est pas seulement de calculer une solution unique : il faut comprendre la cible du risque, le biais introduit, le choix du paramètre et les limites de l'évaluation. Nous étudions un plan d'expérience $X\in\mathbb R^{n\times p}$ fixé. Les observations vérifient $\mathbb E[\varepsilon\mid X]=0$ et $\operatorname{Cov}(\varepsilon\mid X)=\sigma^2I_n$. La normalité sera requise uniquement pour l'interprétation bayésienne gaussienne, pas pour les formules de biais et de variance.
+
+**Convention.** La fonction objectif est une somme, sans division par $n$. Un logiciel utilisant une moyenne des carrés a un paramètre de pénalité différent d'un facteur $n$. L'ordonnée à l'origine est supposée retirée par centrage, ou connue nulle. Si elle est estimée sans pénalisation, les calculs de degrés de liberté doivent l'inclure.
+
+## 2. Définition et unicité
+
+<Definition title="Estimateur ridge">
+
+Pour $\lambda>0$, l'estimateur ridge minimise
+
+$$
+J_\lambda(\beta)=\frac12\|y-X\beta\|_2^2+\frac\lambda2\|\beta\|_2^2.
+$$
+
+Il ne s'agit pas d'une contrainte de parcimonie : sauf cas particuliers, les coefficients estimés ne sont pas exactement nuls.
+
+</Definition>
+
+<Theorem title="Solution unique, même si le rang est déficient">
+
+Pour toute matrice réelle $X$ et tout $\lambda>0$,
+
+$$
+\widehat\beta_\lambda=(X^\top X+\lambda I_p)^{-1}X^\top y
+$$
+
+est l'unique minimisateur. La Hessienne vaut $X^\top X+\lambda I_p$, dont la plus petite valeur propre est au moins $\lambda$.
+
+</Theorem>
+
+<Proof title="Différentiation et coercivité">
+
+La différentielle est $dJ=(X\beta-y)^\top X\,d\beta+\lambda\beta^\top d\beta$, d'où $\nabla J=X^\top(X\beta-y)+\lambda\beta$. Pour $v\ne0$, $v^\top\nabla^2Jv=\|Xv\|^2+\lambda\|v\|^2>0$. La fonction est strictement convexe et coercive car $J\ge\lambda\|\beta\|^2/2$. Elle admet un minimisateur, et l'annulation du gradient donne la formule. La stricte convexité en garantit l'unicité.
+
+</Proof>
+
+Cette existence ne justifie pas de former explicitement une inverse en calcul flottant. Une factorisation de Cholesky du système régularisé, une QR augmentée ou une SVD permettent de résoudre le système. La SVD est utile pour analyser plusieurs valeurs de $\lambda$ avec la même matrice.
+
+## 3. La régularisation dans le repère singulier
+
+Écrire $X=U_rDV_r^\top$, $D=\operatorname{diag}(s_1,\ldots,s_r)$. En complétant les bases orthonormales,
+
+$$
+\widehat\beta_\lambda=\sum_{j=1}^r\frac{s_j}{s_j^2+\lambda}(u_j^\top y)v_j,
+\qquad
+\widehat\mu_\lambda=X\widehat\beta_\lambda=S_\lambda y,
+$$
+
+avec $S_\lambda=U_r\operatorname{diag}(h_j)U_r^\top$ et $h_j=s_j^2/(s_j^2+\lambda)$. Les $h_j$ appartiennent à $(0,1)$ : la régularisation contracte chaque coordonnée observable. Les petites échelles spectrales subissent la plus forte contraction.
+
+La matrice $S_\lambda$, appelée smoother ou hat matrix, est symétrique mais n'est pas un projecteur orthogonal pour $\lambda>0$ : ses valeurs propres ne sont ni seulement zéro ni seulement un. Les degrés de liberté effectifs sont définis par $\operatorname{df}(\lambda)=\operatorname{tr}(S_\lambda)=\sum_jh_j$. Cette définition mesure la sensibilité totale de l'ajustement à $y$, puisque $\partial\widehat\mu_i/\partial y_i=(S_\lambda)_{ii}$.
+
+![Filtres ridge s²/(s²+lambda) pour plusieurs valeurs de lambda et valeurs singulières positives.](/figures/ridge.png)
+
+*Figure 1. Filtres spectraux calculés sur une grille déterministe. Une petite valeur singulière est réduite avant les directions fortement identifiables.*
+
+## 4. Biais et variance : préciser le risque
+
+<Proposition title="Risque sur les coefficients">
+
+Sous le modèle à plan fixé et bruit centré homoscédastique, avec $\theta_j=v_j^\top\beta_\star$, on a
+
+$$
+\mathbb E\|\widehat\beta_\lambda-\beta_\star\|^2=
+\sum_{j=1}^r\frac{\lambda^2\theta_j^2+\sigma^2s_j^2}{(s_j^2+\lambda)^2}
++\sum_{j=r+1}^{p}\theta_j^2.
+$$
+
+Le dernier terme correspond aux composantes non identifiables dans le noyau de $X$.
+
+</Proposition>
+
+<Proof title="Calcul coordonnée par coordonnée">
+
+Pour $j\le r$, la coordonnée estimée vaut $h_j\theta_j+\frac{s_j}{s_j^2+\lambda}u_j^\top\varepsilon$. L'erreur moyenne est $(h_j-1)\theta_j=-\lambda\theta_j/(s_j^2+\lambda)$. Sa variance vaut $\sigma^2s_j^2/(s_j^2+\lambda)^2$ car $u_j$ est unitaire. La décomposition du carré en variance plus biais au carré, puis Parseval, donne la somme. Les coordonnées du noyau sont estimées à zéro et contribuent exactement $\theta_j^2$.
+
+</Proof>
+
+Le risque de prédiction de la moyenne sur les mêmes covariables est une autre quantité :
+
+$$
+R_X(\lambda)=\frac1n\mathbb E\|\widehat\mu_\lambda-X\beta_\star\|^2
+=\frac1n\sum_{j=1}^r\left[(1-h_j)^2s_j^2\theta_j^2+\sigma^2h_j^2\right].
+$$
+
+Pour prédire une nouvelle réponse indépendante aux mêmes covariables, il faut ajouter $\sigma^2$. Pour prédire en une covariable $x_0$, le risque sur la moyenne est $[x_0^\top(\mathbb E\widehat\beta-\beta_\star)]^2+x_0^\top\operatorname{Cov}(\widehat\beta)x_0$. Il dépend donc de l'orientation de $x_0$, absente du risque $R_X$.
+
+**Conséquence.** Un faible risque de prédiction n'implique pas une bonne récupération des coefficients dans des directions peu observées. Inversement, des coefficients fortement contractés peuvent fournir une prédiction stable si les covariables de test utilisent peu ces directions.
+
+<Example title="Une direction faible">
+
+Dans une coordonnée avec $s=0.1$, $\theta=1$ et $\sigma=0.2$, les moindres carrés ont un risque sur le coefficient de $\sigma^2/s^2=4$. Pour $\lambda=0.04$, $h=0.2$ : le biais au carré vaut $0.64$ et la variance $0.16$, soit un risque $0.8$. Le risque de prédiction de la moyenne dans cette direction vaut $s^2\times0.8=0.008$. Ce calcul illustre une configuration précise ; il ne prouve pas qu'une même pénalité est optimale dans toutes les directions.
+
+</Example>
+
+## 5. Interprétation bayésienne et échelle des variables
+
+Supposer maintenant $\varepsilon\sim\mathcal N(0,\sigma^2I_n)$ et un a priori $\beta\sim\mathcal N(0,\tau^2I_p)$ indépendant du bruit, avec $\sigma,\tau>0$. Le logarithme négatif de la densité a posteriori, à constante près, vaut
+
+$$
+\frac1{2\sigma^2}\|y-X\beta\|^2+\frac1{2\tau^2}\|\beta\|^2.
+$$
+
+La moyenne et le mode a posteriori coïncident et sont égaux à ridge avec $\lambda=\sigma^2/\tau^2$. La covariance a posteriori est $\sigma^2(X^\top X+\lambda I)^{-1}$. Elle diffère de la covariance fréquentiste de l'estimateur, $\sigma^2(X^\top X+\lambda I)^{-1}X^\top X(X^\top X+\lambda I)^{-1}$. La première conditionne sur les observations sous un a priori ; la seconde répète le bruit avec un coefficient fixe.
+
+La pénalité euclidienne dépend de l'unité des variables. Si $X$ est remplacé par $XD$, avec $D$ diagonale inversible, conserver la même norme de coefficient change le modèle régularisé. Standardiser est un choix de métrique, pas une opération neutre. Ses paramètres doivent être appris sur l'entraînement et réutilisés tels quels sur validation et test.
+
+## 6. Validation leave-one-out sans réajustements
+
+Pour un $\lambda$ fixe, retirer l'observation $i$ tout en gardant la convention de somme et le même $\lambda$. Noter $\widehat y_i^{(-i)}$ la prédiction du modèle ainsi réajusté. Le prétraitement doit ici être fixé indépendamment de $y$ et identique dans les ajustements ; un centrage réestimé demande de traiter l'interception explicitement.
+
+<Theorem title="Identité PRESS pour ridge">
+
+Pour $\lambda>0$, avec $e=y-S_\lambda y$ et $h_{ii}=(S_\lambda)_{ii}$,
+
+$$
+y_i-\widehat y_i^{(-i)}=\frac{e_i}{1-h_{ii}},\qquad
+\operatorname{CV}(\lambda)=\frac1n\sum_{i=1}^n\left(\frac{e_i}{1-h_{ii}}\right)^2.
+$$
+
+Les dénominateurs sont strictement positifs.
+
+</Theorem>
+
+<Proof title="Mise à jour de rang un">
+
+Poser $M=X^\top X+\lambda I$ et noter $x_i$ le vecteur colonne associé à la ligne $i$. Le modèle complet satisfait $M\widehat\beta=X^\top y$. Le modèle sans $i$ satisfait $(M-x_ix_i^\top)\widehat\beta^{(-i)}=X^\top y-x_iy_i$. Cette matrice reste définie positive puisqu'elle est la somme d'une matrice de Gram et de $\lambda I$.
+
+En soustrayant les deux équations, $(M-x_ix_i^\top)(\widehat\beta^{(-i)}-\widehat\beta)=-x_ie_i$. L'identité de Sherman–Morrison donne $(M-x_ix_i^\top)^{-1}x_i=M^{-1}x_i/(1-x_i^\top M^{-1}x_i)$. Donc $x_i^\top(\widehat\beta^{(-i)}-\widehat\beta)=-h_{ii}e_i/(1-h_{ii})$, d'où le résultat. Enfin les valeurs propres de $S_\lambda$ sont strictement inférieures à un, donc $h_{ii}\le\|S_\lambda\|_2<1$.
+
+</Proof>
+
+La validation croisée généralisée (GCV) remplace les leviers individuels par leur moyenne : $\operatorname{GCV}(\lambda)=(\|e\|^2/n)/(1-\operatorname{df}(\lambda)/n)^2$. Elle coïncide avec PRESS lorsque les leviers sont tous égaux. Sinon c'est une approximation, susceptible de mal représenter des observations à très fort levier.
+
+## 7. Algorithme et protocole d’évaluation
+
+```text
+Entrées : X, y et grille de lambda strictement positifs
+U, s, Vt ← SVD réduite(X)
+z ← Uᵀ y
+pour lambda dans la grille :
+    h ← s² / (s² + lambda)
+    y_chapeau ← U (h × z)
+    leviers ← somme des lignes de U² × h
+    CV ← moyenne(((y - y_chapeau)/(1 - leviers))²)
+choisir lambda minimisant CV sur l'entraînement
+recalculer beta avec ce lambda ; évaluer une seule fois sur test
+```
+
+La SVD coûte $O(np\min(n,p))$. Chaque prédiction sur une nouvelle pénalité coûte $O(nr)$, et calculer les leviers a le même ordre de coût une fois $U$ disponible. Il n'est pas nécessaire de construire la matrice dense $S_\lambda$ de taille $n\times n$.
+
+Le notebook compare le risque théorique à une moyenne Monte-Carlo avec erreur-type, puis vérifie numériquement PRESS par des réajustements explicites. Le minimum de la courbe de risque théorique est une quantité oracle ; il ne sert pas au choix réel des hyperparamètres. Les courbes de validation et le test doivent garder des rôles distincts.
+
+## 8. Limites et prolongements
+
+Ridge impose une contraction isotrope dans l'espace des coefficients choisi. Il ne sélectionne pas automatiquement les variables, ne corrige pas une spécification linéaire erronée et ne garantit pas la robustesse aux points atypiques. Les formules homoscédastiques changent si la covariance du bruit n'est pas proportionnelle à l'identité. Un changement de distribution des covariables exige d'évaluer un autre risque.
+
+La régression généralisée pénalise $\|L\beta\|^2$ ; le lasso utilise une norme $\ell_1$ et demande des conditions supplémentaires pour l'unicité ou l'identification du support. Ces extensions ne se déduisent pas par simple remplacement symbolique dans les garanties présentées ici.

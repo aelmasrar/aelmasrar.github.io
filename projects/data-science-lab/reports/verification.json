@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-13T22:25:52.130471+00:00",
+  "unitAndInterfaceTests": 15,
+  "browserTests": 6,
+  "contentMathExpressions": 711,
+  "modules": 3,
+  "exercises": 15,
+  "pdfs": 3,
+  "notebooks": 3,
+  "pdfPages": [
+    11,
+    11,
+    11
+  ],
+  "independentScientificReview": false
+}

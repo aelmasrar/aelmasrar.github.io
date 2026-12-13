@@ -1,0 +1,43 @@
+## Exercice 1 — Une pénalité qui laisse des directions libres
+
+Soient $X\in\mathbb R^{n\times p}$, $L\in\mathbb R^{q\times p}$ et $\lambda>0$. Étudier
+
+$$
+J(\beta)=\frac12\|y-X\beta\|^2+\frac\lambda2\|L\beta\|^2.
+$$
+
+1. Donner une condition nécessaire et suffisante sur les noyaux pour que le minimisateur soit unique pour tout $y$.
+2. Si cette condition échoue, montrer qu'il existe néanmoins un minimisateur et décrire tous les minimisateurs.
+3. Appliquer le résultat à une pénalité de différences premières $L\beta=(\beta_2-\beta_1,\ldots,\beta_p-\beta_{p-1})$. Quelle condition doit vérifier $X$ ?
+
+## Exercice 2 — Estimer un risque sans connaître la moyenne
+
+Soit $y=\mu+\varepsilon$, avec bruit centré de covariance $\sigma^2I_n$. La matrice $S$ est déterministe, symétrique, et l'estimateur de la moyenne est $Sy$.
+
+1. Démontrer que $\widehat R=(\|y-Sy\|^2+2\sigma^2\operatorname{tr}S-n\sigma^2)/n$ est un estimateur sans biais du risque $\mathbb E\|Sy-\mu\|^2/n$.
+2. La normalité est-elle nécessaire à cette identité ? Que change le choix de $S$ en fonction de $y$ ?
+3. Expliquer pourquoi minimiser $\widehat R$ puis annoncer sa valeur minimale comme risque du modèle choisi crée une difficulté supplémentaire.
+
+## Exercice 3 — Vérifier PRESS à la main
+
+Considérer $X=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, $y=(1,2,2)^\top$, et $\lambda=1$ dans la convention de somme du cours.
+
+1. Calculer les coefficients, les prédictions, les résidus et les leviers du modèle ridge.
+2. En déduire la validation leave-one-out exacte et vérifier le premier résidu par un réajustement explicite.
+3. Calculer GCV. Expliquer l'écart sans invoquer une erreur d'arrondi.
+
+## Exercice 4 — Changer d'unités sans changer le modèle
+
+On remplace $X$ par $\widetilde X=XD$, où $D$ est diagonale inversible. On souhaite que les prédictions restent identiques pour tout $y$, avec la correspondance $\beta=D\gamma$.
+
+1. Déterminer la pénalité quadratique sur $\gamma$ qui reproduit exactement ridge sur $\beta$.
+2. Interpréter la covariance a priori correspondante si $\beta\sim\mathcal N(0,\tau^2I)$.
+3. Avec $X=I_2$, $D=\operatorname{diag}(1,10)$, $y=(1,1)^\top$, comparer les prédictions pour une pénalité naïve $\lambda\|\gamma\|^2$ et pour la pénalité correcte, à $\lambda=1$.
+
+## Exercice 5 — Un choix oracle et un problème minimax restreint
+
+Supposer $X^\top X=nI_p$, $\operatorname{Cov}(\varepsilon)=\sigma^2I_n$ et $\|\beta_\star\|\le B$, avec $B>0$. Considérer uniquement les estimateurs de contraction scalaire $\widehat\beta_a=aX^\top y/n$, $0\le a\le1$.
+
+1. Calculer le pire risque sur la boule de rayon $B$ et trouver le $a$ qui le minimise dans cette classe.
+2. Traduire ce choix en paramètre ridge et donner la valeur du risque optimal.
+3. Expliquer la différence entre ce résultat et une affirmation de minimaxité parmi tous les estimateurs mesurables. Discuter les limites $B\to0$ et $B\to\infty$.
